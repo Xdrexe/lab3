@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsive Grid Page</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .container {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        gap: 12px;
+        min-height: 100vh;
+        background: #ce1515;
+        padding: 12px;
+    }
+
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .col-sidebar {
+        flex-basis: 20%;   
+    }
+
+    .col-main {
+        flex-basis: 78%;  
+    }
+
+    .col-12 {
+        flex-basis: 100%;
+    }
+
+    .col-6 {
+        flex-basis: calc(50% - 6px);  
+    }
+
+   
+    .box {
+        background: #050505;
+        border: 2px solid #dedb41;
+        padding: 18px;
+        border-radius: 8px;
+        text-align: center;
+        font-weight: 600;
+        color: aliceblue;
+    }
+
+    @media (max-width: 768px) {
+        .col-sidebar,
+        .col-main,
+        .col-6 {
+            flex-basis: 100%;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <div class="row">
+        <div class="col-12 box">Header</div>
+    </div>
+
+    <div class="row">
+
+        <div class="col-sidebar box">Sidebar</div>
+
+        <div class="col-main box">
+            Main Content
+
+            <div class="row" style="margin-top: 12px;">
+                <div class="col-6 box">Sub Content 1</div>
+                <div class="col-6 box">Sub Content 2</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row">
+        <div class="col-12 box">Footer</div>
+    </div>
+
+</div>
+
+</body>
+</html>
